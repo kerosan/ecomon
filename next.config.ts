@@ -1,14 +1,16 @@
 import type { NextConfig } from "next";
 
+const isPages = process.env.PAGES === "true";
 const nextConfig: NextConfig = {
   /* config options here */
-  output: process.env.PAGES ? "export" : undefined,
-  distDir: process.env.PAGES ? "docs" : ".next",
+  output: isPages ? "export" : undefined,
+  distDir: isPages ? "docs" : ".next",
+  basePath: isPages ? "/ecomon" : "",
+  cacheComponents: isPages ? false : true,
   images: {
     unoptimized: true,
   },
-  cacheComponents: process.env.PAGES ? undefined : true,
-  partialPrefetching: process.env.PAGES ? undefined : true,
+  partialPrefetching: isPages ? false : true,
 };
 
 export default nextConfig;

@@ -1,36 +1,49 @@
-EcoFlow monitor
+# EcoFlow Monitor (ecomon)
 
-![screenshot](./docs/ecomon.png)
+Local, cloud-free web dashboard for monitoring EcoFlow power stations over **Web Bluetooth**. Track grid voltage, power outages, input/output wattage, and battery telemetry directly in your browser.
 
-## Getting Started
+🔗 **Live Demo:** https://kerosan.github.io/ecomon
 
-First, run the development server:
+![EcoFlow Monitor Dashboard](./docs/ecomon.png)
 
-```bash
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **100% Local & Cloud-Free:** Connects directly to your station via Bluetooth Low Energy (BLE) without relying on EcoFlow cloud servers.
+- **Grid Outage Detection:** Monitors real-time AC input voltage (`inv_in_vol`) to detect mains power presence even when the battery is at 100% and charging draw is `0 W`.
+- **Live Telemetry:** Displays battery percentage, solar/AC input watts, AC output wattage, inverter status, and raw BLE packet diagnostics.
+
+## Browser Requirements
+
+This app uses the **Web Bluetooth API**. Please use a supported browser over HTTPS (or `localhost`):
+- ✅ Google Chrome, Microsoft Edge, Brave, Opera (Desktop & Android)
+- ❌ Safari and Firefox are not supported
 
 ## How to Find Your EcoFlow User ID
 
-To connect via Bluetooth without disrupting your official EcoFlow mobile app session, you need your numeric EcoFlow **User ID**.
+To connect via Bluetooth without disrupting your official mobile app session, provide your numeric **User ID**:
 
-### Option 1: From Browser Cookies (Recommended & Safe)
-You don't need to share your password with any third-party tools:
+1. Sign in on the official EcoFlow portal in your browser.
+2. Open DevTools (`F12` or `Ctrl + Shift + I` / `Cmd + Option + I`).
+3. Navigate to **Application** (Chrome/Edge) or **Storage** (Firefox) -> **Cookies**.
+4. Locate the **`ef_uid`** cookie and copy its numeric value.
 
-1. Log in to your account on the official [EcoFlow website](https://ecoflow.com).
-2. Open Browser DevTools (`F12` or `Ctrl + Shift + I` / `Cmd + Option + I`).
-3. Go to the **Application** tab (Chrome/Edge) or **Storage** tab (Firefox).
-4. Expand **Cookies** in the left sidebar and select `https://ecoflow.com`.
-5. Look for the cookie named **`ef_uid`** — its numeric **Value** is your User ID.
-### Option 2: Direct API Request via `curl`
-Alternatively, you can fetch your User ID directly from the official EcoFlow API using your terminal:
+> **Note:** Connecting over BLE binds the entered User ID to the power station. Always use your own `ef_uid` to keep the official mobile app working properly.
+
+## Local Development
+
+Install dependencies and start the dev server using [Bun](https://bun.sh) (or `npm`/`pnpm`):
 
 ```bash
-curl -X POST "https://api-e.ecoflow.com/auth/login" \
-  -H "Content-Type: application/json" \
-  -d '{"email": "YOUR_EMAIL", "password": "YOUR_PASSWORD", "scene": "IOT_APP", "userType": "ECOFLOW"}'
+bun install
+bun dev
 ```
-*(Use `https://api.ecoflow.com/auth/login` instead of `https://api-e.ecoflow.com/auth/login` if your account is registered in the US/Global region).*  
-Find `"userId"` inside the `data.user` object in the JSON response.
+
+Open `http://localhost:3000` in a Chromium-based browser.
+
+### Building for GitHub Pages
+
+To generate a static bundle into the `docs` directory:
+
+```bash
+bun run build:pages
+```
