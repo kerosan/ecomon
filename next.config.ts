@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const isPages = process.env.PAGES === "true";
+const isPages = process.env.PAGES === "1";
 const nextConfig: NextConfig = {
   /* config options here */
   output: isPages ? "export" : undefined,

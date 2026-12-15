@@ -4,7 +4,7 @@ Local, cloud-free web dashboard for monitoring EcoFlow power stations over **Web
 
 🔗 **Live Demo:** https://kerosan.github.io/ecomon
 
-![EcoFlow Monitor Dashboard](./docs/ecomon.png)
+![EcoFlow Monitor Dashboard](./public/ecomon.png)
 
 ## Features
 
